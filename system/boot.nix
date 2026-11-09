@@ -33,4 +33,18 @@
       efi.canTouchEfiVariables = true;
     };
   };
+
+   services.greetd = {
+     enable = true;
+     settings = {
+       initial_session = {
+         command = "${pkgs.niri}/bin/niri-session 2>/dev/null";
+         user = "daniel";
+       };
+       default_session = {
+         command = "${pkgs.tuigreet}/bin/tuigreet --cmd niri-session";
+         user = "greeter";
+       };
+     };
+   };
 }
