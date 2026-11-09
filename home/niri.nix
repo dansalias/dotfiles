@@ -17,6 +17,10 @@
         hot-corners = { off = {}; };
       };
 
+      hotkey-overlay = {
+        skip-at-startup = {};
+      };
+
       layout = {
         gaps = 2;
         focus-ring = { off = {}; };
