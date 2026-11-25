@@ -74,10 +74,10 @@
 
         # controls
         "XF86MonBrightnessDown" = {
-          spawn-sh = "~/dotfiles/scripts/backlight.sh set - 10";
+          spawn-sh = "${../scripts/backlight.sh} set - 10";
         };
         "XF86MonBrightnessUp" = {
-          spawn-sh = "~/dotfiles/scripts/backlight.sh set + 10";
+          spawn-sh = "${../scripts/backlight.sh} set + 10";
         };
 
         # apps

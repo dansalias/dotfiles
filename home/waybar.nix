@@ -49,7 +49,7 @@
           "format" = "<span color='#777'>vol:</span> {volume}%";
         };
         "custom/backlight" = {
-          "exec" = "~/dotfiles/scripts/backlight.sh get";
+          "exec" = "${../scripts/backlight.sh} get";
           "format" = "<span color='#777'>bl:</span> {text}";
           "signal" = 1;
         };
