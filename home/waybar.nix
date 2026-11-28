@@ -1,3 +1,5 @@
+{ theme, ... }:
+
 {
   programs.waybar = {
     enable = true;
@@ -10,6 +12,7 @@
           "disk"
           "memory"
           "cpu"
+          "custom/message"
         ];
         modules-center = [
           "clock"
@@ -53,6 +56,12 @@
           "format" = "<span color='#777'>bl:</span> {text}";
           "signal" = 1;
         };
+        "custom/message" = {
+          "exec" = "msg";
+          "format" = "<span color='#777'>msg:</span> {text}";
+          "hide-empty-text" = true;
+          "signal" = 2;
+        };
         battery = {
           "format" = "<span color='#777'>bat:</span> {capacity}%";
         };
@@ -71,6 +80,14 @@
 
       label.module {
         padding: 0.3rem 0.5rem 0.16rem;
+      }
+
+      #custom-message.error {
+        color: #${theme.colorAttrs.bright1};
+      }
+
+      #custom-message.success {
+        color: #${theme.colorAttrs.bright2};
       }
     '';
   };

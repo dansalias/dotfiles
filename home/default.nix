@@ -58,6 +58,9 @@
     fastfetch
     pass
     ycwd
+
+    # scripts
+    (callPackage ./scripts/message.nix { })
   ];
 
   home.stateVersion = "26.05";

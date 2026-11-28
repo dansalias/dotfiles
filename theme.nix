@@ -1,4 +1,4 @@
-{
+rec {
   colors = [
     "151a24" # black
     "9c3939" # red
@@ -19,4 +19,11 @@
     "62c1cb" # cyan
     "d2e1fe" # white
   ];
+
+  colorAttrs = builtins.listToAttrs (
+    builtins.genList (i: {
+      name = if i < 8 then "regular${toString i}" else "bright${toString (i - 8)}";
+      value = builtins.elemAt colors i;
+    }) 16
+  );
 }

@@ -13,12 +13,7 @@
         background = builtins.elemAt theme.colors 0;
         foreground = builtins.elemAt theme.colors 7;
       } //
-      builtins.listToAttrs (
-        builtins.genList (i: {
-          name = if i < 8 then "regular${toString i}" else "bright${toString (i - 8)}";
-          value = builtins.elemAt theme.colors i;
-        }) 16
-      );
+      theme.colorAttrs;
     };
   };
 }
