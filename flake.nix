@@ -9,13 +9,13 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    impermanence = {
-      url = "github:nix-community/impermanence";
-      inputs.nixpkgs.follows = "nixpkgs";
+    preservation = {
+      url = "github:nix-community/preservation";
+      # inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, disko, home-manager, impermanence, ... }:
+  outputs = { self, nixpkgs, disko, home-manager, preservation, ... }:
     let
       theme = import ./theme.nix;
       mkHost = { diskDevice, hostName }: nixpkgs.lib.nixosSystem {
@@ -27,7 +27,7 @@
           ./hosts/${hostName}/hardware.nix
           ./system
           home-manager.nixosModules.home-manager
-          impermanence.nixosModules.impermanence
+          preservation.nixosModules.preservation
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;

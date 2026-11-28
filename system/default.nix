@@ -9,6 +9,7 @@
     ./bluetooth.nix
     ./audio.nix
     ./printing.nix
+    ./preservation.nix
     ./users.nix
   ];
 
@@ -42,12 +43,6 @@
     ];
     font = "ter-v24b";
     colors = theme.colors;
-  };
-
-  environment.persistence."/persist" = {
-    directories = [
-      "/var/lib/nixos"
-    ];
   };
 
   system.stateVersion = "26.05";
