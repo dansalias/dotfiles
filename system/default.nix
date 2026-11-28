@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./devices.nix
     ./disk.nix
     ./boot.nix
     ./memory.nix

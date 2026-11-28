@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./backup.nix
     ./foot.nix
     ./git.nix
     ./github.nix
@@ -28,6 +29,7 @@
     ddcutil
     fastfetch
     pass
+    restic
     ycwd
 
     # scripts
