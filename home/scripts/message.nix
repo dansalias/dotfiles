@@ -32,7 +32,7 @@ writeShellApplication {
       _signal
 
       if [[ "''${2:-}" == "success" ]]; then
-        _clear &
+        _clear
       fi
     }
 
