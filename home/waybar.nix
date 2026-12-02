@@ -20,7 +20,7 @@
         modules-right = [
           "network"
           "bluetooth"
-          "pulseaudio"
+          "wireplumber"
           "custom/backlight"
           "battery"
         ];
@@ -48,8 +48,10 @@
         bluetooth = {
           "format" = "<span color='#777'>bt:</span> {num_connections}";
         };
-        pulseaudio = {
-          "format" = "<span color='#777'>vol:</span> {volume}%";
+        wireplumber = {
+          "format" = "<span color='#777'>vol({node_name}):</span> {volume}%";
+          "format-muted" = "<span color='#777'>vol({node_name}):</span> &lt;muted&gt;";
+          "tooltip" = false;
         };
         "custom/backlight" = {
           "exec" = "${../scripts/backlight.sh} get";

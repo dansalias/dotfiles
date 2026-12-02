@@ -72,12 +72,23 @@
         "Mod+Ctrl+S".screenshot-screen = {};
         "Mod+Shift+S".screenshot-window = {};
 
-        # controls
+        # brightness
         "XF86MonBrightnessDown" = {
           spawn-sh = "${../scripts/backlight.sh} set - 10";
         };
         "XF86MonBrightnessUp" = {
           spawn-sh = "${../scripts/backlight.sh} set + 10";
+        };
+
+        # volume
+        XF86AudioRaiseVolume = {
+          spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
+        };
+        XF86AudioLowerVolume = {
+          spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+        };
+        XF86AudioMute = {
+          spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
         };
 
         # apps
