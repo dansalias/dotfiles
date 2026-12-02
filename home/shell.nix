@@ -27,6 +27,11 @@
         mkdir -p "$1"
         cd "$1"
       '';
+      um = ''
+        mountpoint="/run/media/daniel/''${1}"
+        sudo systemd-mount --umount "''${mountpoint}"
+        sudo rmdir "''${mountpoint}"
+      '';
     };
   };
 
