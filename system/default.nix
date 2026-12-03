@@ -2,15 +2,15 @@
 
 {
   imports = [
+    ./audio.nix
+    ./bluetooth.nix
+    ./boot.nix
     ./devices.nix
     ./disk.nix
-    ./boot.nix
     ./memory.nix
     ./networking.nix
-    ./bluetooth.nix
-    ./audio.nix
-    ./printing.nix
     ./preservation.nix
+    ./printing.nix
     ./users.nix
   ];
 
