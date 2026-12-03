@@ -7,11 +7,11 @@
     ./git.nix
     ./github.nix
     ./gpg.nix
-    ./niri.nix
-    ./waybar.nix
-    ./shell.nix
     ./helix.nix
+    ./niri.nix
+    ./shell.nix
     ./wallpaper
+    ./waybar.nix
   ];
 
   home.username = "daniel";
