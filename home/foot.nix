@@ -6,7 +6,7 @@
     settings = {
       main = {
         font = "Hack:size=11";
-        line-height = "16";
+        line-height = "17";
         pad = "4x4";
       };
       colors-dark = {
