@@ -1,6 +1,16 @@
 { theme, ... }:
 
-{
+let
+  disks = [ "usb0" "wdhdd" ];
+  diskModules = builtins.listToAttrs (map (disk: {
+    name = "disk#${disk}";
+    value = {
+      interval = 5;
+      paths = [ "/run/media/daniel/${disk}" ];
+      format = "<span color='#777'>${disk}:</span> {percentage_used}%";
+    };
+  }) disks);
+in {
   programs.waybar = {
     enable = true;
     systemd.enable = true;
@@ -12,6 +22,7 @@
           "disk"
           "memory"
           "cpu"
+        ] ++ builtins.attrNames diskModules ++ [
           "custom/message"
         ];
         modules-center = [
@@ -67,7 +78,7 @@
         battery = {
           "format" = "<span color='#777'>bat:</span> {capacity}%";
         };
-      };
+      } // diskModules;
     };
 
     style = ''
