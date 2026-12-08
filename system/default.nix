@@ -46,5 +46,9 @@
     colors = theme.colors;
   };
 
+  security.sudo.extraConfig = ''
+    Defaults lecture = never
+  '';
+
   system.stateVersion = "26.05";
 }
