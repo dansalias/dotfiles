@@ -34,6 +34,7 @@
 
     # scripts
     (callPackage ./scripts/message.nix { })
+    (callPackage ./scripts/backup-secrets.nix { })
   ];
 
   home.stateVersion = "26.05";
