@@ -10,6 +10,7 @@
 
     Service = {
       Type = "oneshot";
+      LoadCredentialEncrypted = "restic_password:/persist/secrets/restic.enc";
       ExecStart = let script = pkgs.writeShellApplication {
         name = "backup";
         text = ''
@@ -50,7 +51,7 @@
             cd "$HOME"
 
             restic -r "''${dest}" backup \
-              --password-file "/persist/passwords/restic" \
+              --password-file "''${CREDENTIALS_DIRECTORY}/restic_password" \
               --files-from-verbatim <(include) \
               --exclude-file <(exclude)
           }
