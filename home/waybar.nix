@@ -2,13 +2,16 @@
 
 let
   disks = [ "usb0" "wdhdd" ];
-  diskModules = builtins.listToAttrs (map (disk: {
-    name = "disk#${disk}";
-    value = {
-      interval = 5;
-      paths = [ "/run/media/daniel/${disk}" ];
-      format = "<span color='#777'>${disk}:</span> {percentage_used}%";
-    };
+  diskModules = builtins.listToAttrs (map (disk:
+    let
+      path = "/run/media/daniel/${disk}";
+    in {
+      name = "custom/disk#${disk}";
+      value = {
+        exec = "mountpoint -q ${path} && df -h --output=pcent ${path} | tail -n 1";
+        format = "<span color='#777'>${disk}:</span>{}";
+        interval = 5;
+      };
   }) disks);
 in {
   programs.waybar = {
