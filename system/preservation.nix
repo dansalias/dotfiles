@@ -7,6 +7,14 @@
         "/etc/nixos"
         "/var/lib/bluetooth"
         "/var/lib/nixos"
+        "/var/lib/systemd"
+      ];
+      files = [
+        {
+          file = "/etc/machine-id";
+          inInitrd = true;
+          how = "symlink";
+        }
       ];
       users.daniel = {
         directories = [
@@ -16,7 +24,6 @@
           ".ssh"
           ".gnupg"
           "arc"
-          "bin"
           "lab"
           "src"
           "tmp"

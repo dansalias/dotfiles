@@ -10,7 +10,7 @@
 
     Service = {
       Type = "oneshot";
-      LoadCredentialEncrypted = "restic_password:/persist/secrets/restic.enc";
+      LoadCredentialEncrypted = "restic.cred:/persist/secrets/restic.cred";
       ExecStart = let script = pkgs.writeShellApplication {
         name = "backup";
         text = ''
@@ -20,22 +20,11 @@
 
           include() {
             cat << EOF
-          .gnupg
-          .password-store
-          .ssh
           arc
-          bin
           lab
+          src
           vm
           EOF
-
-            for repo in src/*/; do
-              printf '%s\n' "''${repo}.git"
-              comm -3 \
-                <(git -C "''${repo}" ls-files -co --exclude-standard | sort) \
-                <(git -C "''${repo}" ls-files --deleted | sort) \
-                | sed "s|.*|''${repo}&|"
-            done
           }
 
           exclude() {
@@ -43,6 +32,13 @@
           lab/**/*.out
           vm/**/*.iso
           EOF
+
+            for repo in "''${HOME}"/src/*/; do
+              if [[ -d "''${repo}.git" ]]; then
+                git -C "''${repo}" ls-files -oi --exclude-standard --directory \
+                  | sed "s|.*|''${repo}&|"
+              fi
+            done
           }
 
           backup() {
@@ -51,7 +47,7 @@
             cd "$HOME"
 
             restic -r "''${dest}" backup \
-              --password-file "''${CREDENTIALS_DIRECTORY}/restic_password" \
+              --password-file "''${CREDENTIALS_DIRECTORY}/restic.cred" \
               --files-from-verbatim <(include) \
               --exclude-file <(exclude)
           }
