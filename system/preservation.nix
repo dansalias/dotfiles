@@ -19,6 +19,8 @@
       users.daniel = {
         directories = [
           ".cache/awww"
+          ".cache/chromium"
+          ".config/chromium"
           ".local/state/wallpaper"
           ".password-store"
           ".ssh"

@@ -99,11 +99,11 @@ in {
       }
 
       #custom-message.error {
-        color: #${theme.colorAttrs.bright1};
+        color: #${theme.colors.hexAttrs.bright1};
       }
 
       #custom-message.success {
-        color: #${theme.colorAttrs.bright2};
+        color: #${theme.colors.hexAttrs.bright2};
       }
     '';
   };

@@ -17,7 +17,7 @@
 
   outputs = { self, nixpkgs, disko, home-manager, preservation, ... }:
     let
-      theme = import ./theme.nix;
+      theme = import ./theme.nix { lib = nixpkgs.lib; };
       mkHost = { diskDevice, hostName }: nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit diskDevice hostName theme; };

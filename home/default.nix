@@ -19,11 +19,9 @@
 
   home.packages = with pkgs; [
     # gui
+    dconf
     hack-font
     phinger-cursors
-
-    # browser
-    ungoogled-chromium
 
     # utility
     ddcutil
@@ -36,6 +34,11 @@
     (callPackage ./scripts/message.nix { })
     (callPackage ./scripts/backup-secrets.nix { })
   ];
+
+  dconf = {
+    enable = true;
+    settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
+  };
 
   home.stateVersion = "26.05";
 }

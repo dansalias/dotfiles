@@ -5,6 +5,7 @@
     ./audio.nix
     ./bluetooth.nix
     ./boot.nix
+    ./browser.nix
     ./devices.nix
     ./disk.nix
     ./memory.nix
@@ -43,7 +44,7 @@
       terminus_font
     ];
     font = "ter-v24b";
-    colors = theme.colors;
+    colors = theme.colors.hexList;
   };
 
   security.sudo.extraConfig = ''

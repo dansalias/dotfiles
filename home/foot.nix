@@ -10,10 +10,10 @@
         pad = "4x4";
       };
       colors-dark = {
-        background = builtins.elemAt theme.colors 0;
-        foreground = builtins.elemAt theme.colors 7;
+        background = theme.colors.hexAttrs.regular0;
+        foreground = theme.colors.hexAttrs.regular7;
       } //
-      theme.colorAttrs;
+      theme.colors.hexAttrs;
     };
   };
 }
