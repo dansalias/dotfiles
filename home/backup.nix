@@ -20,6 +20,7 @@
 
           include() {
             cat << EOF
+          .password-store
           arc
           lab
           src

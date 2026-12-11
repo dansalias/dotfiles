@@ -16,7 +16,5 @@ writeShellApplication {
     gpg -a --export-ownertrust > "''${prefix}_gpg-ownertrust.txt"
 
     cp -r "''${HOME}/.ssh" "''${prefix}_ssh"
-
-    cp -r "''${HOME}/.password-store" "''${prefix}_passwords"
   '';
 }
